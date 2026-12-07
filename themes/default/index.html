@@ -1,92 +1,71 @@
-<!DOCTYPE html>
-<html lang="{{ lang }}">
+<!doctype html>
+<html lang="{{ lang | escape }}">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ title }}</title>
-
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="last-modified" content="{{ last_modified_at }}">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta
-    name="viewport"
-    content="width=device-width, user-scalable=no initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
-  >
-
-  <meta property="og:title" content="{{ title }}" />
-  <meta name="author" content="{{ name }}" />
-  <meta property="og:locale" content="en" />
-  <meta name="description" content="{{ tagline }}" />
-  <meta property="og:description" content="{{ tagline }}" />
-  <meta property="og:site_name" content="{{ title }}" />
-  <meta property="og:image" content="{{ avatar }}" />
-  <meta property="og:type" content="article" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:image" content="{{ avatar }}" />
-  <meta property="twitter:title" content="{{ title }}" />
-
-  <link rel="apple-touch-icon" sizes="180x180" href="./images/favicons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./images/favicons/favicon-16x16.png">
-  <link rel="manifest" href="./images/favicons/site.webmanifest">
-  <link rel="shortcut icon" href="./images/favicons/favicon.ico">
-  <meta name="apple-mobile-web-app-title" content="{{ title }}">
-  <meta name="application-name" content="{{ title }}">
-  <meta name="msapplication-TileColor" content="#da532c">
-  <meta name="msapplication-config" content="./images/favicons/browserconfig.xml">
-  <meta name="theme-color" content="#ffffff">
-
-
-  <link rel="stylesheet" href="./styles.css" />
+  <meta name="description" content="{{ tagline | escape }}">
+  <meta name="theme-color" content="#181a17">
+  <title>{{ title | escape }}</title>
+  <link rel="icon" href="{{ avatar | escape }}">
+  <style>
+    :root{color-scheme:dark;--bg:#181a17;--card:#242721;--text:#fff8e8;--soft:#ccc7b4;--accent:#ffd290;--line:#4e5145}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.52 system-ui,sans-serif}
+    main{max-width:43rem;margin:auto;padding:clamp(1.25rem,5vw,3.6rem)}
+    header{position:relative;padding:1.4rem 0 2.1rem;border-top:1px solid var(--line)}
+    .identity{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .mono{font:600 .75rem/1.45 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .handle,.category{color:var(--accent)}
+    h1{font-family:Georgia,serif;font-size:clamp(4rem,13vw,7.1rem);font-weight:500;line-height:.95;letter-spacing:-.09em;margin:.12em 0 .19em}
+    .portrait{width:clamp(4.75rem,19vw,7.25rem);height:auto;aspect-ratio:1;object-fit:cover;border-radius:18%;border:1px solid var(--line);background:var(--card)}
+    .bio{max-width:26rem;color:var(--soft);margin:0;font-size:clamp(1rem,4vw,1.25rem)}
+    h2{color:var(--soft);margin:0 0 .8rem}
+    .projects{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+    .project{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:1.05rem;padding:1.04rem 1.1rem;color:inherit;text-decoration:none}
+    .project:hover{border-color:var(--accent)}
+    .project strong{display:block;font-size:1.15rem;margin-top:.25rem}
+    .project p{color:var(--soft);margin:.24rem 0 0}
+    .arrow{font-size:1.3rem;color:var(--accent)}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    footer{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--line);display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;align-items:center}
+    footer a{color:var(--text);padding:.55rem 0;min-height:2.75rem;text-underline-offset:.25em}
+    .credit{margin-left:auto;color:var(--soft);font-size:.82rem}
+    @media(max-width:23rem){.credit{margin-left:0}}
+  </style>
 </head>
 <body>
-  <div class="container">
-    <div class="profile">
-      <img src="{{ avatar }}" alt="Profile Picture" class="profile-pic" />
-      <h1 class="name">{{ name }}</h1>
-      <p class="description">{{ tagline }}</p>
+<main>
+  <header>
+    <div class="identity">
+      <div><div class="mono handle">{{ handle | escape }}</div><h1>{{ name | escape }}</h1></div>
+      <img class="portrait" src="{{ avatar | escape }}" alt="" width="116" height="116">
     </div>
-
-    <div class="links">
-      {% for item in links %}
-        {% assign link = item.link %}
-        <a href="{{ link.url }}" target="{{ link.target }}" class="link-button" alt="{{ link.alt }}" title="{{ link.title }}">
-          <i class="{{ link.icon }}"></i> {{ link.text }}
-        </a>
-      {% endfor %}
-    </div>
-
-    <div class="button-container">
-      <div class="button-group">
-        {% for item in socials %}
-          {% assign social = item.social %}
-          <a href="{{ social.url }}" title="{{ social.title }}" target="{{ social.target }}" class="icon-button" alt="{{ social.alt }}">
-            <i class="{{ social.icon }}"></i>
-          </a>
-        {% endfor %}
-      </div>
-    </div>
-
-    <footer class="footer">
-      {{ footer }}
-      <div class="copyright">{{ copyright }}</div>
-    </footer>
-  </div>
-  <script src="fontawesome/js/all.js" data-auto-replace-svg="nest"></script>
-  {% if google_analytics_id %}
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ google_analytics_id }}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', '{{ google_analytics_id }}');
-    </script>
-  {% endif %}
-  <script src="./scripts.js"></script>
+    <p class="bio">{{ tagline | escape }}</p>
+  </header>
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="mono">Selected projects</h2>
+    <ul class="projects">
+    {% for item in links %}
+      {% assign project = item.link %}
+      <li><a class="project" href="{{ project.url | escape }}">
+        <div>
+          <span class="mono category">{{ project.label | escape }}</span>
+          <strong>{{ project.text | escape }}</strong>
+          <p>{{ project.description | escape }}</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18 18 6m-8 0h8v8"/></svg>
+      </a></li>
+    {% endfor %}
+    </ul>
+  </section>
+  <footer aria-label="Profiles">
+    {% for item in socials %}
+      {% assign social = item.social %}
+      <a href="{{ social.url | escape }}">{{ social.title | escape }}</a>
+    {% endfor %}
+    <a class="credit" href="https://github.com/ZhgChgLi/linkyee">Built with Linkyee</a>
+  </footer>
+</main>
 </body>
 </html>

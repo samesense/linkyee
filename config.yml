@@ -8,6 +8,11 @@ tagline: "Computational biologist. I build little tools for things I’m curious
 
 links:
   - link:
+      text: "Blog"
+      description: "Notes on research tools and experiments."
+      url: "https://samesense.github.io/blog/"
+      label: "WRITING"
+  - link:
       text: "Savitsky.nvim"
       description: "Neovim themes drawn from paintings in the Savitsky Museum."
       url: "https://github.com/samesense/savitsky.nvim"

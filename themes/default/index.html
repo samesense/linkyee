@@ -30,8 +30,6 @@
     a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     footer{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--line);display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;align-items:center}
     footer a{color:var(--text);padding:.55rem 0;min-height:2.75rem;text-underline-offset:.25em}
-    .credit{margin-left:auto;color:var(--soft);font-size:.82rem}
-    @media(max-width:23rem){.credit{margin-left:0}}
   </style>
 </head>
 <body>
@@ -64,7 +62,6 @@
       {% assign social = item.social %}
       <a href="{{ social.url | escape }}">{{ social.title | escape }}</a>
     {% endfor %}
-    <a class="credit" href="https://github.com/ZhgChgLi/linkyee">Built with Linkyee</a>
   </footer>
 </main>
 </body>

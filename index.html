@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="last-modified" content="2026-12-12T00:29:59+0000">
+  <meta name="description" content="Computational biologist. I build little tools for things I’m curious about.">
+  <meta name="theme-color" content="#181a17">
+  <title>Perry / samesense</title>
+  <link rel="icon" href="./images/claw.png">
+  <style>
+    :root{color-scheme:dark;--bg:#181a17;--card:#242721;--text:#fff8e8;--soft:#ccc7b4;--accent:#ffd290;--line:#4e5145}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.52 system-ui,sans-serif}
+    main{max-width:43rem;margin:auto;padding:clamp(1.25rem,5vw,3.6rem)}
+    header{position:relative;padding:1.4rem 0 2.1rem;border-top:1px solid var(--line)}
+    .identity{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .mono{font:600 .75rem/1.45 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .handle,.category{color:var(--accent)}
+    h1{font-family:Georgia,serif;font-size:clamp(4rem,13vw,7.1rem);font-weight:500;line-height:.95;letter-spacing:-.09em;margin:.12em 0 .19em}
+    .portrait{width:clamp(4.75rem,19vw,7.25rem);height:auto;aspect-ratio:1;object-fit:cover;border-radius:18%;border:1px solid var(--line);background:var(--card)}
+    .bio{max-width:26rem;color:var(--soft);margin:0;font-size:clamp(1rem,4vw,1.25rem)}
+    h2{color:var(--soft);margin:0 0 .8rem}
+    .projects{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+    .project{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:1.05rem;padding:1.04rem 1.1rem;color:inherit;text-decoration:none}
+    .project:hover{border-color:var(--accent)}
+    .project strong{display:block;font-size:1.15rem;margin-top:.25rem}
+    .project p{color:var(--soft);margin:.24rem 0 0}
+    .arrow{font-size:1.3rem;color:var(--accent)}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    footer{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--line);display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;align-items:center}
+    footer a{color:var(--text);padding:.55rem 0;min-height:2.75rem;text-underline-offset:.25em}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="identity">
+      <div><div class="mono handle">@samesense</div><h1>Perry</h1></div>
+      <img class="portrait" src="./images/claw.png" alt="" width="116" height="116">
+    </div>
+    <p class="bio">Computational biologist. I build little tools for things I’m curious about.</p>
+  </header>
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="mono">Writing &amp; projects</h2>
+    <ul class="projects">
+    
+      
+      <li><a class="project" href="https://samesense.github.io/blog/">
+        <div>
+          <span class="mono category">WRITING</span>
+          <strong>Blog</strong>
+          <p>Notes on research tools and experiments.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18 18 6m-8 0h8v8"/></svg>
+      </a></li>
+    
+      
+      <li><a class="project" href="https://github.com/samesense/savitsky.nvim">
+        <div>
+          <span class="mono category">ART × CODE</span>
+          <strong>Savitsky.nvim</strong>
+          <p>Neovim themes drawn from paintings in the Savitsky Museum.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18 18 6m-8 0h8v8"/></svg>
+      </a></li>
+    
+      
+      <li><a class="project" href="https://github.com/samesense/nvim-theme-color-dist">
+        <div>
+          <span class="mono category">COLOR TOOLS</span>
+          <strong>Neovim Color Distances</strong>
+          <p>An experiment in what makes editor colors distinct and readable.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18 18 6m-8 0h8v8"/></svg>
+      </a></li>
+    
+    </ul>
+  </section>
+  <footer aria-label="Profiles">
+    
+      
+      <a href="https://github.com/samesense">GitHub</a>
+    
+      
+      <a href="https://x.com/oncolytic">X</a>
+    
+      
+      <a href="https://www.linkedin.com/in/jperryevans">LinkedIn</a>
+    
+  </footer>
+</main>
+</body>
+</html>

@@ -101,7 +101,7 @@ const Sea = (() => {
   function gather() {
     const n = W < 760 ? 3 : W < 1100 ? 4 : 5;
     jellies = Array.from({ length: n }, (_, i) => spawn(i, n));
-    for (let i = 0; i < 420; i++) { time += STEP; drift(); }
+    for (let i = 0; i < 150; i++) { time += STEP; drift(); }
   }
   function herd(old) {                                    // keep jellyfish in proportion when the window changes
     if (old[2] !== CW) return gather();
@@ -631,8 +631,8 @@ const Sea = (() => {
   addEventListener('scroll', () => { if (!raf) render(); }, { passive: true });
 
   return {
-    start(name) { first = name; resize(); document.fonts?.ready.then(() => { measure(); if (!raf) render(); }); },
-    run(on) { cancelAnimationFrame(raf); raf = 0; if (on) { last = performance.now(); debt = 0; raf = requestAnimationFrame(frame); } else render(); },
+    start(name, fade) { first = name; veil = fade ? 0 : 1; resize(); document.fonts?.ready.then(() => { measure(); if (!raf) render(); }); },
+    run(on) { cancelAnimationFrame(raf); raf = 0; if (on) { last = performance.now(); debt = 0; raf = requestAnimationFrame(frame); } else { if (next) enter(next); veil = 1; render(); } },
     show(name) { if (raf) next = name === scene ? null : name; else if (name !== scene) { veil = 1; enter(name); render(); } },
     stir(n) { energy = Math.min(1, energy + n); if (raf && SCENES[scene].wave && Math.random() < .3) SCENES[scene].wave(); },
   };
@@ -642,7 +642,7 @@ const Sea = (() => {
 const names = Object.keys(ANIMALS), asked = location.hash.slice(1);
 // a different animal each visit, unless the address names one (for example #manta)
 let animal = names.includes(asked) ? asked : names.filter(n => n !== store.get('last'))[Math.floor(Math.random() * (names.length - (names.includes(store.get('last')) ? 1 : 0)))];
-let moving = store.get('moving') ? store.get('moving') === 'yes' : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let started = false, moving = store.get('moving') ? store.get('moving') === 'yes' : !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const swap = document.getElementById('sea-next'), pause = document.getElementById('sea-pause');
 function label() {
   const next = names[(names.indexOf(animal) + 1) % names.length];
@@ -650,10 +650,12 @@ function label() {
   pause.textContent = moving ? 'pause' : 'play'; pause.setAttribute('aria-label', moving ? 'Pause background animation' : 'Play background animation');
   store.set('last', animal);
 }
-swap.onclick = () => { animal = names[(names.indexOf(animal) + 1) % names.length]; label(); Sea.show(animal); };
-pause.onclick = () => { moving = !moving; store.set('moving', moving ? 'yes' : 'no'); label(); Sea.run(moving); };
+swap.onclick = () => { animal = names[(names.indexOf(animal) + 1) % names.length]; label(); if (started) Sea.show(animal); };
+pause.onclick = () => { moving = !moving; store.set('moving', moving ? 'yes' : 'no'); label(); if (started) Sea.run(moving); };
 for (const a of document.querySelectorAll('.project')) a.addEventListener('pointerenter', () => Sea.stir(.35));
 
 document.getElementById('sea-controls').hidden = false;
-label(); Sea.start(animal); Sea.run(moving);
+label();
+// let the page itself appear first, then fade the animals in
+requestAnimationFrame(() => setTimeout(() => { Sea.start(animal, moving); Sea.run(moving); started = true; }));
 })();
